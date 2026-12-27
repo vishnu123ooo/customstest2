@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert commercial invoice PDFs into customs description Excel sheets.">
+  <title>Customs Description Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header"><h1>Customs Description Generator</h1><p>Invoice PDF to Customs Description Excel</p></header>
+  <main class="container">
+    <section class="card">
+      <h2>1. Upload Commercial Invoice PDF</h2>
+      <input type="file" id="invoiceFile" accept=".pdf,application/pdf">
+      <button type="button" id="extractBtn">Generate Customs Description</button>
+      <p id="fileStatus" aria-live="polite">Loading your reference database. Please wait...</p>
+      <p class="hint">The invoice is processed automatically. Verify the generated descriptions and manufacturer details before customs submission.</p>
+      <div id="referenceWorkbookStatus" class="status-note">Loading reference.xlsx...</div>
+    </section>
+
+    <table id="invoiceTable" aria-hidden="true" class="hidden-table">
+      <thead><tr><th>Description</th><th>Quantity</th><th>Unit</th><th>HS Code</th><th>Country</th><th>Action</th></tr></thead>
+      <tbody id="invoiceTableBody"></tbody>
+    </table>
+
+    <section class="card">
+      <h2>2. Customs Description Output</h2>
+      <div class="table-wrap"><table id="customsTable">
+        <thead><tr><th>Description of Items</th><th>End Use</th><th>Product Composition</th><th>Manufacture Details</th><th>Packing Type</th><th>Action</th></tr></thead>
+        <tbody id="customsTableBody"><tr><td colspan="6">Upload an invoice PDF and click Generate Customs Description.</td></tr></tbody>
+      </table></div>
+      <div class="download-row"><button type="button" id="downloadExcelBtn" disabled>Download Excel (.xlsx)</button></div>
+      <p id="exportStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Optional Manufacturer Database</h2>
+      <p class="hint">Add your own manufacturer records. These are stored in this browser and can be exported or imported as a JSON backup.</p>
+      <div class="form-grid">
+        <label>Product keywords (comma separated)<input id="mfgKeywords" type="text" placeholder="e.g. steel bowl, kitchen bowl"></label>
+        <label>Manufacturer name<input id="mfgName" type="text" placeholder="Manufacturer name"></label>
+        <label class="wide">Manufacturer address<textarea id="mfgAddress" rows="3" placeholder="Full manufacturer address"></textarea></label>
+        <label>End Use<input id="mfgEndUse" type="text"></label>
+        <label>Product Composition<input id="mfgComposition" type="text"></label>
+        <label class="wide">Packing Type<input id="mfgPacking" type="text"></label>
+      </div>
+      <button type="button" id="saveMfgBtn">Save Manufacturer</button>
+      <div class="db-actions"><button type="button" id="exportDbBtn" class="secondary">Export Manufacturer Database</button>
+        <label class="file-label">Import Database JSON<input id="importDbFile" type="file" accept=".json,application/json"></label></div>
+      <div id="manufacturerList" class="manufacturer-list"></div>
+    </section>
+  </main>
+  <footer>Customs Clearance Description Generator | Please verify all information before customs submission.</footer>
+</body>
+</html>
