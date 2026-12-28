@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customs Description Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { color-scheme: light; }
+    body { background:#f1f5f9; color:#243447; margin:0; font-family:Arial,Helvetica,sans-serif; }
+    .header { background:#173b5d; color:#fff; text-align:center; padding:18px 16px; }
+    .header h1 { margin:0; font-size:25px; }
+    .header p { margin:7px 0 0; }
+    .container { width:min(1500px, calc(100% - 32px)); margin:28px auto; }
+    .card { background:#fff; border:1px solid #dce3e9; border-radius:14px; padding:24px; margin-bottom:22px; box-shadow:0 3px 14px rgba(15,35,55,.04); }
+    h2 { color:#205579; margin:0 0 18px; font-size:22px; }
+    #invoiceFile { display:block; width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5df; border-radius:8px; background:#fbfcfd; margin-bottom:14px; }
+    button { border:0; border-radius:8px; background:#17608b; color:white; padding:12px 20px; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    #fileStatus,#exportStatus { color:#526476; margin:14px 0 0; line-height:1.5; }
+    .table-wrap { width:100%; overflow-x:auto; }
+    #customsTable { width:100%; border-collapse:collapse; min-width:1000px; }
+    #customsTable th { background:#eaf2f8; color:#24445e; text-align:left; padding:12px; border:1px solid #d8e1e8; }
+    #customsTable td { padding:8px; border:1px solid #d8e1e8; vertical-align:top; }
+    #customsTable textarea { width:100%; min-height:76px; box-sizing:border-box; resize:vertical; border:1px solid #cbd5df; border-radius:7px; padding:9px; font:14px/1.4 Arial,sans-serif; }
+    #customsTable th:nth-child(1) { min-width:220px; }
+    #customsTable th:nth-child(2) { min-width:150px; }
+    #customsTable th:nth-child(3) { min-width:190px; }
+    #customsTable th:nth-child(4) { min-width:260px; }
+    #customsTable th:nth-child(5) { min-width:220px; }
+    .download-row { display:flex; justify-content:flex-end; margin-top:16px; }
+    .hint { color:#64748b; margin:12px 0 0; font-size:14px; }
+    footer { text-align:center; color:#64748b; padding:12px 16px 28px; font-size:13px; }
+    /* Required by app.js for storing extracted invoice rows; kept hidden from users. */
+    #invoiceTable { display:none !important; }
+    @media(max-width:640px) { .container{width:calc(100% - 20px);margin:14px auto}.card{padding:16px}.header h1{font-size:21px}h2{font-size:19px} }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Customs Description Generator</h1>
+    <p>Invoice PDF to Customs Description Excel</p>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2>1. Upload Commercial Invoice PDF</h2>
+      <input type="file" id="invoiceFile" accept=".pdf,application/pdf">
+      <button type="button" id="extractBtn">Generate Customs Description</button>
+      <p id="fileStatus" aria-live="polite">Loading your reference database. Please wait...</p>
+      <p class="hint">The invoice is processed automatically. Extracted invoice details are not displayed separately.</p>
+    </section>
+
+    <!-- Hidden storage table. app.js writes extracted invoice rows into its tbody. -->
+    <table id="invoiceTable" aria-hidden="true">
+      <thead><tr>
+        <th>Description</th><th>Quantity</th><th>Unit</th><th>HS Code</th><th>Country</th><th>Action</th>
+      </tr></thead>
+      <tbody id="invoiceTableBody"></tbody>
+    </table>
+
+    <section class="card">
+      <h2>2. Customs Description Output</h2>
+      <div class="table-wrap">
+        <table id="customsTable">
+          <thead><tr>
+            <th>Description of Items</th><th>End Use</th><th>Product Composition</th><th>Manufacture Details</th><th>Packing Type</th>
+          </tr></thead>
+          <tbody id="customsTableBody">
+            <tr><td colspan="5">Upload an invoice PDF and click Generate Customs Description.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="download-row">
+        <button type="button" id="downloadExcelBtn" disabled>Download Excel (.xlsx)</button>
+      </div>
+      <p id="exportStatus" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer>Customs Clearance Description Generator | Please verify all information before customs submission.</footer>
+</body>
+</html>
